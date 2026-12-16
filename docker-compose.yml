@@ -18,5 +18,15 @@ services:
       timeout: 5s
       retries: 20
 
+  mongo:
+    image: mongo:7
+    container_name: reeldock-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - reeldock_mongo_data:/data/db
+
 volumes:
   reeldock_mysql_data:
+  reeldock_mongo_data:
